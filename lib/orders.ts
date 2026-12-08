@@ -175,12 +175,16 @@ export async function createCheckout(input: CheckoutInput) {
     if (!validPayment(payment, { ...order, payment_id: payment.id }))
       throw new Error("Payment mismatch");
     const url = payment._links?.checkout?.href;
+    // Requesting a single method (iDEAL only) makes Mollie skip its own
+    // mollie.com selection page and redirect straight to iDEAL's own
+    // redirect domain, so that domain is trusted here too.
     if (
       !url ||
       new URL(url).protocol !== "https:" ||
       !(
         new URL(url).hostname === "mollie.com" ||
-        new URL(url).hostname.endsWith(".mollie.com")
+        new URL(url).hostname.endsWith(".mollie.com") ||
+        new URL(url).hostname === "pay.ideal.nl"
       )
     )
       throw new Error("Invalid checkout URL");
