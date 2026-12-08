@@ -247,6 +247,33 @@ export async function syncPayment(paymentId: string) {
   });
 }
 
+async function notifyOwnerOfPaidOrder(order: Order) {
+  const to = process.env.ORDER_NOTIFICATION_EMAIL;
+  if (!to) return;
+  const result = await new Resend(process.env.RESEND_API_KEY).emails.send(
+    {
+      from: process.env.RESEND_FROM_EMAIL!,
+      to,
+      replyTo: order.email,
+      subject: `Nieuwe pre-order betaald · ${money(order.amount_total)}`,
+      text: `Nieuwe betaalde pre-order.
+
+Bestelnummer: ${order.id}
+Naam: ${order.name}
+E-mail: ${order.email}
+Aantal: ${order.quantity} × ${book.title} (paperback)
+Betaald: ${money(order.amount_total)}
+
+Bezorgadres:
+${order.name}
+${order.shipping_address.street}
+${order.shipping_address.postalCode} ${order.shipping_address.city}
+${order.shipping_address.country}`,
+    },
+    { idempotencyKey: `preorder-owner/${order.id}` },
+  );
+  if (result.error) throw new Error("Owner notification email failed");
+}
 export async function sendConfirmation(id: string) {
   if (checkoutTestMode()) return; // Explicit test mode retains the email payload; never sends mail.
   const sql = db();
@@ -255,7 +282,7 @@ export async function sendConfirmation(id: string) {
     ? "live"
     : "test";
   await sql`UPDATE bookshop.orders SET email_first_attempt_at = now() WHERE id = ${id} AND payment_mode = ${paymentMode} AND payment_status = 'paid' AND email_first_attempt_at IS NULL`;
-  await sql.begin(async (tx) => {
+  const justSent = await sql.begin(async (tx) => {
     const [order] = await tx<
       Order[]
     >`SELECT * FROM bookshop.orders WHERE id = ${id} FOR UPDATE`;
@@ -266,7 +293,7 @@ export async function sendConfirmation(id: string) {
       order.email_sent_at ||
       !order.email_payload
     )
-      return;
+      return null;
     if (
       !order.email_first_attempt_at ||
       Date.now() - new Date(order.email_first_attempt_at).getTime() >
@@ -279,5 +306,15 @@ export async function sendConfirmation(id: string) {
     );
     if (result.error) throw new Error("Confirmation email failed");
     await tx`UPDATE bookshop.orders SET email_sent_at = now(), email_provider_id = ${result.data!.id} WHERE id = ${id}`;
+    return order;
   });
+  // Best-effort: the owner's own notification never blocks or retries the
+  // customer confirmation above, which is already recorded as sent.
+  if (justSent)
+    await notifyOwnerOfPaidOrder(justSent).catch((error) =>
+      console.error(
+        "[owner-notification] failed:",
+        error instanceof Error ? error.message : error,
+      ),
+    );
 }
