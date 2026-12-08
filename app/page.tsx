@@ -9,7 +9,7 @@ import { ArticleCards } from "@/components/ArticleCards";
 import { bookSchema, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, book } from "@/lib/site";
 export const metadata = pageMetadata(
-  `${book.title} | Boek voor aanstaande vaders – ${book.author}`,
+  `${book.title} | Boek voor aanstaande vaders`,
   book.description,
   "/",
 );

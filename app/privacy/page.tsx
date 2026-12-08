@@ -3,7 +3,7 @@ import { book } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "Privacy en cookies | De vergeten vader",
-  "Hoe De vergeten vader omgaat met je bestelgegevens, boekupdates en optionele statistieken. Contact en informatie over je privacykeuzes.",
+  "Hoe we omgaan met je bestelgegevens, boekupdates en optionele statistieken, en hoe je je privacykeuzes aanpast.",
   "/privacy",
 );
 export default function Privacy() {

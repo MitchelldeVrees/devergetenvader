@@ -3,7 +3,7 @@ import { book, money } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "Bestelvoorwaarden en pre-orders | De vergeten vader",
-  "Informatie over pre-orderen, betaling, verzending, annuleren en contact bij een bestelling van De vergeten vader van Sem de Wachter.",
+  "Informatie over pre-orderen, betaling, verzending, annuleren en contact bij een bestelling van je paperback.",
   "/algemene-voorwaarden",
 );
 export default function Terms() {

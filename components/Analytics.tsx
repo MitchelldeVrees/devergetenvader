@@ -167,26 +167,21 @@ export function Analytics() {
         <aside
           ref={banner}
           className="consent-banner"
-          aria-labelledby="consent-title"
+          aria-label="Privacyvoorkeuren"
         >
-          <div className="consent-copy">
-            <h2 id="consent-title">Even over je privacy</h2>
-            <p>
-              Mogen we met Google Analytics meten hoe je de website gebruikt? Zo
-              weten we wat werkt. Je kunt je keuze altijd wijzigen.{" "}
-              <Link prefetch={false} href="/privacy">
-                Lees ons privacybeleid
-              </Link>
-              .
-            </p>
-          </div>
+          <p className="consent-copy">
+            <strong>Mogen we meten hoe je deze site gebruikt?</strong> Met
+            Google Analytics. Je kunt je keuze altijd wijzigen via{" "}
+            <Link prefetch={false} href="/privacy">
+              ons privacybeleid
+            </Link>
+            .
+          </p>
           <div className="consent-actions">
             <button ref={declineButton} onClick={() => choose("denied")}>
               Nee, bedankt
             </button>
-            <button onClick={() => choose("granted")}>
-              Statistieken toestaan
-            </button>
+            <button onClick={() => choose("granted")}>Toestaan</button>
           </div>
         </aside>
       )}

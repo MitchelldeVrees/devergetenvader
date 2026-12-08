@@ -31,11 +31,20 @@ export type ContentPage = {
   intro: string;
   sections: ContentSection[];
   faq?: ContentFaq[];
+  // Set to false to render the faq accordion for genuine reader value
+  // without emitting FAQPage JSON-LD (Google retired FAQ rich results
+  // sitewide; do not add new FAQPage schema). Defaults to true so
+  // existing pages keep their current schema unchanged.
+  faqSchema?: boolean;
   related: string[];
 };
 
 const PUBLISHED = "2026-09-14";
-const UPDATED = "2026-11-13";
+// Each page below sets its own literal `updated` date. Bump only the date
+// on the page you actually edit -- do not reintroduce a shared constant,
+// or every page's sitemap lastmod will drift together regardless of which
+// page actually changed.
+export const SITE_LAST_UPDATED = "2026-11-13";
 
 export const contentPages: ContentPage[] = [
   {
@@ -45,9 +54,9 @@ export const contentPages: ContentPage[] = [
     tagline: "Een boek voor de man naast de buik",
     category: "Het boek",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
-      "Zoek je een boek voor een aanstaande vader? De vergeten vader van Sem de Wachter is grappig, eerlijk en leest in korte hoofdstukken. Voor jezelf of als cadeau.",
+      "Zoek je een boek voor een aanstaande vader? Grappig, eerlijk en leest in korte hoofdstukken. Voor jezelf of als cadeau.",
     intro:
       "Er zijn boeken die vertellen hoe groot de baby deze week is. Dit boek gaat over degene die naast de buik staat. Die ook iets voelt, maar daar nog geen handig woord voor heeft.",
     sections: [
@@ -143,7 +152,7 @@ export const contentPages: ContentPage[] = [
     tagline: "Tussen alle rompertjes: iets voor hem",
     category: "Cadeau-idee",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
       "Op zoek naar een origineel cadeau voor een aanstaande vader of papa in wording? 12 ideeën voor partner, vriend, broer of collega, van klein gebaar tot groot kado.",
     intro:
@@ -279,7 +288,7 @@ export const contentPages: ContentPage[] = [
     tagline: "Je wordt vader. En nu?",
     category: "Vader worden",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
       "Voor het eerst vader worden? Lees wat je kunt verwachten, hoe je je voorbereidt en wat je moet regelen: erkenning, geboorteverlof, kraamzorg en aangifte.",
     intro:
@@ -406,7 +415,7 @@ export const contentPages: ContentPage[] = [
     tagline: "Begin klein. Doe het zelf.",
     category: "Praktisch samen",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
       "12 praktische tips voor aanstaande vaders tijdens de zwangerschap: van meegaan naar afspraken en taken overnemen tot verlof regelen en voor jezelf zorgen.",
     intro:
@@ -510,7 +519,7 @@ export const contentPages: ContentPage[] = [
     tagline: "En hoe gaat het eigenlijk met jou?",
     category: "De man naast de buik",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
       "Tijdens de zwangerschap gaan veel vragen naar haar. Terecht. Maar wat gebeurt er met de man ernaast? Over betrokken zijn en zelf ook iets mogen voelen.",
     intro:
@@ -553,7 +562,7 @@ export const contentPages: ContentPage[] = [
     tagline: "Naast haar staan is ook iets doen",
     category: "Samen voorbereiden",
     published: PUBLISHED,
-    updated: UPDATED,
+    updated: "2026-11-13",
     description:
       "Hoe kun je als vader of partner aanwezig zijn tijdens de bevalling? Bespreek wensen, regel praktische zaken en volg de begeleiding van de zorgverleners.",
     intro:
@@ -581,6 +590,13 @@ export const contentPages: ContentPage[] = [
         ],
       },
       {
+        heading: "Als het anders loopt dan gepland",
+        paragraphs: [
+          "Een bevalling volgt niet altijd het schema dat je in gedachten had. Een inleiding, een overdracht naar het ziekenhuis, een keizersnede: dat voelt in het moment vaak ingrijpender dan je vooraf had bedacht. Jouw taak verandert dan niet. Je blijft luisteren, vragen stellen aan het team en er voor je partner zijn. Vraag het geboorteteam gerust om uit te leggen wat er gebeurt en waarom, ook als het sneller gaat dan je kunt bijhouden.",
+          "Je hoeft vooraf geen draaiboek te hebben voor elk scenario. Wel helpt het om vooraf al even stil te staan bij de vraag: wat als het anders gaat? Dat maakt het makkelijker om in het moment mee te bewegen in plaats van vast te houden aan een plan dat niet meer past.",
+        ],
+      },
+      {
         heading: "Praat achteraf ook over jouw ervaring",
         paragraphs: [
           "Een bevalling kan anders lopen dan verwacht. Zoek later een rustig moment om te bespreken hoe jullie die dag hebben beleefd. Jullie kunnen bij dezelfde gebeurtenis verschillende dingen hebben gevoeld. Als er vragen blijven, vraag het geboorteteam om een nagesprek.",
@@ -588,6 +604,25 @@ export const contentPages: ContentPage[] = [
         ],
       },
     ],
+    faq: [
+      {
+        q: "Mag ik er altijd bij zijn tijdens de bevalling?",
+        a: "In de meeste gevallen wel, ook bij een keizersnede als dat medisch kan. Bespreek dit vooraf met het geboorteteam: zij kennen het beleid van de instelling waar je bevalt.",
+      },
+      {
+        q: "Wat als ik het zelf niet aankan of flauwval?",
+        a: "Dat gebeurt vaker dan je denkt en is niets om je voor te schamen. Zeg het op tijd tegen het team als je je niet goed voelt; ze kunnen je een moment weg laten gaan zonder dat je partner er alleen voor staat.",
+      },
+      {
+        q: "Moet ik de navelstreng doorknippen?",
+        a: "Dat mag je vaak zelf beslissen, maar het is geen verplichting. Bespreek vooraf met je zorgverlener wat de mogelijkheden zijn en wat bij jullie past.",
+      },
+      {
+        q: "Wat doe ik als de bevalling overgaat in een spoedsituatie?",
+        a: "Volg de aanwijzingen van het team; zij nemen in die situatie de regie. Jouw rol is dan vooral aanwezig zijn en, waar mogelijk, je partner geruststellen. Stel je vragen achteraf, als er weer ruimte is.",
+      },
+    ],
+    faqSchema: false,
     related: [
       "tips-aanstaande-vader",
       "wat-niemand-aan-de-vader-vraagt",

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { checkoutReady, checkoutTestMode } from "@/lib/checkout-config";
-import { pageMetadata } from "@/lib/seo";
+import { bookSchema, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { book } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 export const metadata = pageMetadata(
   "Pre-order De vergeten vader | Paperback – Sem de Wachter",
   "Reserveer jouw paperback van De vergeten vader. Bekijk prijs, verzendperiode en bezorging en reken zonder account af met iDEAL.",
@@ -12,6 +13,13 @@ export default function Checkout() {
   const enabled = checkoutReady();
   return (
     <section className="content-shell">
+      <JsonLd data={bookSchema()} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: book.title, path: "/" },
+          { name: "Reserveer jouw exemplaar", path: "/bestellen" },
+        ])}
+      />
       <p className="kicker">De vergeten vader · paperback</p>
       <h1>Reserveer jouw exemplaar</h1>
       <p className="intro">

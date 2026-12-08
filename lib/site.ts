@@ -19,7 +19,7 @@ export const book = {
     policy: "Gratis verzending binnen Nederland",
   },
   description:
-    "Een grappig en eerlijk boek over zwangerschap door de ogen van de man naast de buik. Voor aanstaande vaders én als origineel zwangerschapscadeau. Pre-order De vergeten vader.",
+    "Een grappig en eerlijk boek over zwangerschap door de ogen van de man naast de buik. Voor aanstaande vaders én als origineel zwangerschapscadeau.",
   coverImage: "/cover.jpg",
   coverWidth: 1055,
   coverHeight: 1491,

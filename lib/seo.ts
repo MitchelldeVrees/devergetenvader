@@ -67,6 +67,28 @@ export function bookSchema() {
       ...(book.expectedShippingDate
         ? { availabilityStarts: book.expectedShippingDate }
         : {}),
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "NL",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnShippingFees",
+        refundType: "https://schema.org/FullRefund",
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: (book.shipping.price / 100).toFixed(2),
+          currency: "EUR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "NL",
+        },
+      },
     },
   };
 }
@@ -76,11 +98,14 @@ const authorRef = {
   name: book.author,
   url: absoluteUrl("/over-sem"),
 };
-export function articleSchema(page: ContentPage, commercial: boolean) {
+export function articleSchema(
+  page: ContentPage,
+  { productPage, about }: { productPage: boolean; about: boolean },
+) {
   const url = absoluteUrl(`/${page.slug}`);
   return {
     "@context": "https://schema.org",
-    "@type": commercial ? "WebPage" : "Article",
+    "@type": productPage ? "WebPage" : "Article",
     headline: page.heading,
     name: page.heading,
     description: page.description,
@@ -92,7 +117,7 @@ export function articleSchema(page: ContentPage, commercial: boolean) {
     dateModified: page.updated,
     author: authorRef,
     publisher: authorRef,
-    ...(commercial ? { about: { "@id": absoluteUrl("/#book") } } : {}),
+    ...(about ? { about: { "@id": absoluteUrl("/#book") } } : {}),
   };
 }
 export function breadcrumbSchema(trail: { name: string; path: string }[]) {

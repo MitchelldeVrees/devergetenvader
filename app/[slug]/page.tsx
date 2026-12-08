@@ -45,6 +45,7 @@ export default async function ContentPage({
   const page = contentPages.find((p) => p.slug === slug);
   if (!page) notFound();
   const commercial = ["Het boek", "Cadeau-idee"].includes(page.category);
+  const productPage = page.category === "Het boek";
   const trail = [
     { name: book.title, path: "/" },
     { name: "Verhalen & tips", path: "/blog" },
@@ -52,9 +53,11 @@ export default async function ContentPage({
   ];
   return (
     <>
-      <JsonLd data={articleSchema(page, commercial)} />
+      <JsonLd
+        data={articleSchema(page, { productPage, about: commercial })}
+      />
       <JsonLd data={breadcrumbSchema(trail)} />
-      {page.faq && (
+      {page.faq && page.faqSchema !== false && (
         <JsonLd
           data={faqSchema(page.faq.map(({ q, a }) => ({ q, a: plainText(a) })))}
         />
